@@ -222,8 +222,7 @@ public class TicketService
         if (ticket.Title.Length > 200)
             throw new DomainException("Длина заголовка Title не должна превышать 200 символов.");
 
-        // Намеренный дефект (C3, BUG-05): граничная ошибка >= 2000 вместо > 2000
-        if (ticket.Description is not null && ticket.Description.Length >= 2000)
+        if (ticket.Description is not null && ticket.Description.Length > 2000)
             throw new DomainException("Длина описания Description не должна превышать 2000 символов.");
 
         if (!Enum.IsDefined(typeof(Priority), ticket.Priority))
