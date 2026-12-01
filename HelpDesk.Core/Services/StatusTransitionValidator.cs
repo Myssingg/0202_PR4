@@ -13,8 +13,6 @@ public class StatusTransitionValidator
             (Status.InProgress, Status.Resolved) => true,
             (Status.InProgress, Status.Cancelled) => true,
             (Status.Resolved, Status.Closed) => true,
-            // Намеренный дефект (B4): разрешён недопустимый возврат из терминального статуса Closed
-            (Status.Closed, Status.InProgress) => true,
             _ => false
         };
     }
