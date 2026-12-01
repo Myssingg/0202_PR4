@@ -6,13 +6,12 @@ public class SlaCalculator
 {
     public DateTimeOffset CalculateSlaDeadline(DateTimeOffset createdAt, Priority priority)
     {
-        // Намеренный дефект (B5): перепутаны единицы (дни вместо часов)
         return priority switch
         {
-            Priority.Critical => createdAt.AddDays(4),
-            Priority.High => createdAt.AddDays(8),
-            Priority.Normal => createdAt.AddDays(24),
-            Priority.Low => createdAt.AddDays(72),
+            Priority.Critical => createdAt.AddHours(4),
+            Priority.High => createdAt.AddHours(8),
+            Priority.Normal => createdAt.AddHours(24),
+            Priority.Low => createdAt.AddHours(72),
             _ => throw new ArgumentOutOfRangeException(nameof(priority), priority, "Неизвестный приоритет заявки.")
         };
     }
