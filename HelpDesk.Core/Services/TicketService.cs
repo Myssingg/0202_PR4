@@ -159,10 +159,6 @@ public class TicketService
 
         foreach (var status in Enum.GetValues<Status>())
         {
-            // Намеренный дефект (B3): ошибочный пропуск статуса Cancelled в отчёте статистики
-            if (status == Status.Cancelled)
-                continue;
-
             int count = 0;
             foreach (var ticket in all)
             {
