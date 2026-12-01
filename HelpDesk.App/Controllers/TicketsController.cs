@@ -52,18 +52,8 @@ public class TicketsController : Controller
         var employees = await _employeeRepo.GetAllActiveAsync();
         var now = _clock.UtcNow;
 
-        string defaultExecutorLabel = "Не назначен";
-        try
-        {
-            // Намеренный дефект (B1): NullReferenceException при пустом списке исполнителей
-            var firstExecutor = employees.FirstOrDefault();
-            defaultExecutorLabel = firstExecutor!.FullName;
-        }
-        catch (Exception)
-        {
-            // Исключение перехватывается общим catch — точка падения скрыта без Exception Settings
-            defaultExecutorLabel = "Ошибка загрузки исполнителей";
-        }
+        var firstExecutor = employees?.FirstOrDefault();
+        var defaultExecutorLabel = firstExecutor?.FullName ?? "Не назначен";
 
         var vm = new TicketListViewModel
         {
