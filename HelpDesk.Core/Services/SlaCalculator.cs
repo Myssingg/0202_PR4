@@ -20,12 +20,7 @@ public class SlaCalculator
     public DateTimeOffset CalculateSlaDeadline(Ticket ticket)
     {
         ArgumentNullException.ThrowIfNull(ticket);
-        // Намеренный локальный дефект (B2): ошибочное смещение времени для заявки #42 Critical
-        var baseCreatedAt = (ticket.Id == 42 && ticket.Priority == Priority.Critical)
-            ? ticket.CreatedAt.AddHours(20)
-            : ticket.CreatedAt;
-
-        return CalculateSlaDeadline(baseCreatedAt, ticket.Priority);
+        return CalculateSlaDeadline(ticket.CreatedAt, ticket.Priority);
     }
 
     public bool IsOverdue(Ticket ticket, DateTimeOffset nowUtc)
