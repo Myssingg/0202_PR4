@@ -1,0 +1,58 @@
+@model IReadOnlyList<HelpDesk.Core.Models.Equipment>
+@{
+    ViewData["Title"] = "Справочник оборудования";
+}
+
+<h2>Справочник оборудования</h2>
+
+<form asp-action="CreateEquipment" method="post" class="card card-body bg-light my-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Инвентарный номер</label>
+            <input type="text" name="inventoryNumber" class="form-control form-control-sm" placeholder="INV-005" required />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Наименование</label>
+            <input type="text" name="name" class="form-control form-control-sm" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Подразделение</label>
+            <input type="text" name="department" class="form-control form-control-sm" required />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-sm btn-primary">+ Добавить</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Инв. номер</th>
+            <th>Наименование</th>
+            <th>Подразделение</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var eq in Model)
+        {
+            <tr>
+                <td>@eq.Id</td>
+                <td><strong>@eq.InventoryNumber</strong></td>
+                <td>@eq.Name</td>
+                <td>@eq.Department</td>
+                <td>
+                    <form asp-action="SoftDeleteEquipment" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@eq.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Пометить оборудование как удалённое?');">
+                            Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

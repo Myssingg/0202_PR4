@@ -1,0 +1,86 @@
+@model HelpDesk.App.Models.ReportsViewModel
+@{
+    ViewData["Title"] = "Отчёты по заявкам";
+}
+
+<h2 class="mb-4">Отчётность и контроль SLA</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <div class="text-muted small">Всего заявок</div>
+                <div class="fs-2 fw-bold">@Model.Statistics.TotalTickets</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <div class="text-muted small">Среднее время решения (закрытые)</div>
+                <div class="fs-2 fw-bold">@Model.Statistics.AverageResolutionHours ч</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-danger">
+            <div class="card-body">
+                <div class="small">Просроченные заявки (SLA)</div>
+                <div class="fs-2 fw-bold">@Model.Statistics.OverdueCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Количество заявок по статусам</h4>
+<table class="table table-bordered w-50 mb-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Статус</th>
+            <th>Количество</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kv in Model.Statistics.CountsByStatus)
+        {
+            <tr>
+                <td>@kv.Key</td>
+                <td><strong>@kv.Value</strong></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Просроченные заявки</h4>
+@if (Model.OverdueTickets.Count == 0)
+{
+    <div class="alert alert-success">Просроченных заявок нет.</div>
+}
+else
+{
+    <table class="table table-striped table-danger align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Заголовок</th>
+                <th>Приоритет</th>
+                <th>Статус</th>
+                <th>Создана (UTC)</th>
+                <th>SLA дедлайн (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OverdueTickets)
+            {
+                <tr>
+                    <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Ticket.Id">#@item.Ticket.Id</a></td>
+                    <td>@item.Ticket.Title</td>
+                    <td>@item.Ticket.Priority</td>
+                    <td>@item.Ticket.Status</td>
+                    <td>@item.Ticket.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td><strong>@item.SlaDeadline.ToString("yyyy-MM-dd HH:mm")</strong></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

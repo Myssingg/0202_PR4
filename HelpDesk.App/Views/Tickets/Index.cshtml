@@ -1,0 +1,107 @@
+@using HelpDesk.Core.Models
+@model HelpDesk.App.Models.TicketListViewModel
+@{
+    ViewData["Title"] = "Список заявок";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Заявки на ремонт оборудования</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Создать заявку</a>
+</div>
+
+<form method="get" class="card card-body mb-4 bg-light">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-2">
+            <label class="form-label small">Статус</label>
+            <select name="status" class="form-select form-select-sm">
+                <option value="">Все</option>
+                @foreach (Status s in Enum.GetValues<Status>())
+                {
+                    <option value="@s" selected="@(Model.Filter.Status == s)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Приоритет</label>
+            <select name="priority" class="form-select form-select-sm">
+                <option value="">Все</option>
+                @foreach (Priority p in Enum.GetValues<Priority>())
+                {
+                    <option value="@p" selected="@(Model.Filter.Priority == p)">@p</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Исполнитель</label>
+            <select name="assigneeId" class="form-select form-select-sm">
+                <option value="">Все</option>
+                @foreach (var emp in Model.Employees)
+                {
+                    <option value="@emp.Id" selected="@(Model.Filter.AssigneeId == emp.Id)">@emp.FullName</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Создано с (UTC)</label>
+            <input type="date" name="createdFrom" class="form-control form-control-sm"
+                   value="@Model.Filter.CreatedFrom?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">По (UTC)</label>
+            <input type="date" name="createdTo" class="form-control form-control-sm"
+                   value="@Model.Filter.CreatedTo?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-sm btn-secondary">Фильтр</button>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted small">Дежурный исполнитель по умолчанию: <strong>@Model.DefaultExecutorLabel</strong> | Найдено заявок: <strong>@Model.Tickets.Count</strong></p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Заголовок</th>
+                <th>Оборудование</th>
+                <th>Приоритет</th>
+                <th>Статус</th>
+                <th>Исполнитель</th>
+                <th>Создана (UTC)</th>
+                <th>SLA дедлайн (UTC)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Tickets)
+            {
+                var t = item.Ticket;
+                <tr class="@(item.IsOverdue ? "table-danger" : "")">
+                    <td><strong>#@t.Id</strong></td>
+                    <td><a asp-action="Details" asp-route-id="@t.Id">@t.Title</a></td>
+                    <td>@t.EquipmentInventoryNumber — @t.EquipmentName</td>
+                    <td>
+                        <span class="badge @(t.Priority == Priority.Critical ? "bg-danger" : t.Priority == Priority.High ? "bg-warning text-dark" : "bg-secondary")">
+                            @t.Priority
+                        </span>
+                    </td>
+                    <td><span class="badge bg-info text-dark">@t.Status</span></td>
+                    <td>@(t.AssigneeName ?? "—")</td>
+                    <td>@t.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        @item.SlaDeadline.ToString("yyyy-MM-dd HH:mm")
+                        @if (item.IsOverdue)
+                        {
+                            <span class="badge bg-danger ms-1">Просрочена</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@t.Id">Открыть</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
