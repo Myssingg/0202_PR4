@@ -196,7 +196,9 @@ public class TicketService
         if (employee.IsDeleted)
             throw new DomainException("Сотрудник уже удалён.");
 
-        // Намеренный дефект (C3, BUG-06): отсутствует проверка на незакрытые заявки
+        if (await _ticketRepo.HasOpenTicketsForAssigneeAsync(employeeId))
+            throw new DomainException("Нельзя удалить сотрудника, пока на него назначены незакрытые заявки.");
+
         await _employeeRepo.SoftDeleteAsync(employeeId);
     }
 
