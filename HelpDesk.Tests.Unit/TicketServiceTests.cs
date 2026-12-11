@@ -157,6 +157,22 @@ public class TicketServiceTests
     }
 
     [Fact]
+    public async Task ChangeStatus_ClosedToNew_ThrowsDomainException()
+    {
+        // Arrange
+        var ticketRepo = new FakeTicketRepository();
+        ticketRepo.Storage.Add(new Ticket { Id = 4, Status = Status.Closed, CreatedAt = FixedNow.AddDays(-2) });
+        var sut = new TicketService(ticketRepo, clock: new FixedClock(FixedNow));
+
+        // Act
+        Func<Task> act = () => sut.ChangeStatusAsync(4, Status.New);
+
+        // Assert
+        await act.Should().ThrowAsync<DomainException>()
+            .WithMessage("*Недопустимый переход*");
+    }
+
+    [Fact]
     public async Task ChangeStatus_NonExistentTicketId_ThrowsNotFoundException()
     {
         // Arrange

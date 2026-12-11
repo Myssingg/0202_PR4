@@ -7,7 +7,7 @@
 - **`HelpDesk.Core`** — доменные модели (`Ticket`, `Employee`, `Equipment`, `StatusHistory`, `TicketComment`), доменные исключения (`DomainException`, `NotFoundException`), интерфейсы репозиториев и `IClock`, бизнес-сервисы (`TicketService`, `SlaCalculator`, `StatusTransitionValidator`).
 - **`HelpDesk.Data`** — слой доступа к данным на базе `Npgsql` + `Dapper` (параметризованные SQL-запросы, транзакции, фильтрация `is_deleted = FALSE`).
 - **`HelpDesk.App`** — веб-приложение ASP.NET Core MVC (.NET 8) с формами списка заявок и фильтрами, создания/редактирования, смены статуса, комментариев, справочников оборудования и сотрудников и экраном отчётов SLA.
-- **`HelpDesk.Tests.Unit`** — модульные тесты на базе `xUnit` + `FluentAssertions` (50 тестов, паттерн AAA, `[Fact]` / `[Theory]` / `[InlineData]` / `[MemberData]`, ручные `Fake`-репозитории, детерминированный `FixedClock`).
+- **`HelpDesk.Tests.Unit`** — модульные тесты на базе `xUnit` + `FluentAssertions` (51 тест, паттерн AAA, `[Fact]` / `[Theory]` / `[InlineData]` / `[MemberData]`, ручные `Fake`-репозитории, детерминированный `FixedClock`).
 - **`db/`** — скрипты `schema.sql` и `seed.sql` для развёртывания БД PostgreSQL 15+.
 - **`docs/`** — ER-диаграмма (`er-diagram.png`) и схема архитектуры (`architecture.png`).
 
